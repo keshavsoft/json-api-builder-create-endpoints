@@ -1,11 +1,13 @@
 {
   "name": "json-api-builder-create-endpoints",
-  "version": "1.0.0",
+  "version": "1.2.1",
   "description": "Create resource and file-sync endpoints stage for JSON API Builder.",
   "type": "module",
   "main": "./src/index.js",
   "exports": {
-    ".": "./src/index.js"
+    ".": "./src/index.js",
+    "./v1": "./src/v1/index.js",
+    "./v2": "./src/v2/index.js"
   },
   "files": [
     "src",
@@ -23,7 +25,9 @@
   "publishConfig": {
     "access": "public"
   },
-  "dependencies": {},
+  "dependencies": {
+    "astring": "^1.9.0"
+  },
   "license": "MIT",
   "author": "KeshavSoft",
   "repository": {
