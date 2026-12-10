@@ -27,8 +27,11 @@ function replaceLiteral(node, targetValue, replacementValue) {
     }
 }
 
-export function createEndpoints({ clientRoot, outputRoot }) {
-    const api = readJson(path.resolve(clientRoot, "input/api.json"));
+export function createEndpoints(options = {}) {
+    const clientRoot = path.resolve(options.clientRoot ?? process.cwd());
+    const inputRoot = path.resolve(options.inputRoot ?? path.join(clientRoot, "input"));
+    const outputRoot = path.resolve(options.outputRoot ?? path.join(clientRoot, "output"));
+    const api = readJson(path.resolve(clientRoot, options.apiPath ?? "input/api.json"));
     const generated = [];
 
     function visit(node, segments = []) {
@@ -38,7 +41,7 @@ export function createEndpoints({ clientRoot, outputRoot }) {
                 const resource = value.resource;
                 const idField = value.idField ?? "id";
                 const dataFile = value.dataFile ?? `data/${resource}.json`;
-                const sourceData = path.resolve(clientRoot, dataFile.replace(/^data\//, "data/"));
+                const sourceData = path.resolve(inputRoot, dataFile.replace(/^data\//, "data/"));
                 if (!fs.existsSync(sourceData)) throw new Error(`Data file for ${resource} not found: ${sourceData}`);
                 const endpointDir = path.join(outputRoot, ...segments, name);
                 fs.mkdirSync(endpointDir, { recursive: true });

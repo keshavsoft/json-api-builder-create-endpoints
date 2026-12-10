@@ -29,7 +29,7 @@ test("V2 orchestrator builds complete application purely via AST and astring", (
     buildApp({ clientRoot, outputRoot });
 
     createFileSyncEndpoint({ clientRoot, outputRoot });
-    createEndpoints({ clientRoot, outputRoot });
+    const result = createEndpoints({ clientRoot, outputRoot });
 
     console.log("--> V2 Complete application generated and verified at:", result);
 });
