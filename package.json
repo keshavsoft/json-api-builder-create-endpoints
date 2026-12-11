@@ -1,6 +1,6 @@
 {
   "name": "json-api-builder-create-endpoints",
-  "version": "1.6.1",
+  "version": "1.7.1",
   "description": "Create resource and file-sync endpoints stage for JSON API Builder.",
   "type": "module",
   "main": "./src/index.js",
