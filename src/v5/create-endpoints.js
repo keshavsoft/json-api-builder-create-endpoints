@@ -76,7 +76,7 @@ export function createEndpoints(options = {}) {
                 ast.body.splice(spliceTarget, 0, ...operationSnippets);
 
                 // 3. Serialize AST to JavaScript via astring
-                const routeFile = path.join(endpointDir, "routes.js");
+                const routeFile = path.join(endpointDir, "end-points.js");
                 fs.writeFileSync(routeFile, generate(ast), "utf8");
 
                 // 4. Copy raw data file
