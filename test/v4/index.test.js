@@ -17,7 +17,7 @@ const clientRoot = path.dirname(fileURLToPath(import.meta.url));
 const outputRoot = path.join(clientRoot, "output");
 const sourceRoot = path.join(clientRoot, "input", "source-of-truth");
 const treePath = path.join(sourceRoot, "tree.json");
-const templatePath = path.join(clientRoot, "input", "source-of-truth");
+const templatePath = path.join(clientRoot, "input", "source-of-truth", "templates");
 
 const tree = JSON.parse(fs.readFileSync(treePath, "utf8"));
 
