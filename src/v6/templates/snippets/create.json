@@ -1,11 +1,11 @@
 {
   "type": "ExpressionStatement",
   "start": 0,
-  "end": 237,
+  "end": 47,
   "expression": {
     "type": "CallExpression",
     "start": 0,
-    "end": 236,
+    "end": 46,
     "callee": {
       "type": "MemberExpression",
       "start": 0,
@@ -36,334 +36,51 @@
       {
         "type": "ArrowFunctionExpression",
         "start": 25,
-        "end": 235,
+        "end": 45,
         "id": null,
-        "expression": false,
+        "expression": true,
         "generator": false,
-        "async": true,
+        "async": false,
         "params": [
           {
             "type": "Identifier",
-            "start": 32,
-            "end": 33,
+            "start": 25,
+            "end": 26,
             "name": "c"
           }
         ],
         "body": {
-          "type": "BlockStatement",
-          "start": 38,
-          "end": 235,
-          "body": [
-            {
-              "type": "VariableDeclaration",
-              "start": 40,
-              "end": 71,
-              "declarations": [
-                {
-                  "type": "VariableDeclarator",
-                  "start": 46,
-                  "end": 70,
-                  "id": {
-                    "type": "Identifier",
-                    "start": 46,
-                    "end": 49,
-                    "name": "row"
-                  },
-                  "init": {
-                    "type": "AwaitExpression",
-                    "start": 52,
-                    "end": 70,
-                    "argument": {
-                      "type": "CallExpression",
-                      "start": 58,
-                      "end": 70,
-                      "callee": {
-                        "type": "MemberExpression",
-                        "start": 58,
-                        "end": 68,
-                        "object": {
-                          "type": "MemberExpression",
-                          "start": 58,
-                          "end": 63,
-                          "object": {
-                            "type": "Identifier",
-                            "start": 58,
-                            "end": 59,
-                            "name": "c"
-                          },
-                          "property": {
-                            "type": "Identifier",
-                            "start": 60,
-                            "end": 63,
-                            "name": "req"
-                          },
-                          "computed": false,
-                          "optional": false
-                        },
-                        "property": {
-                          "type": "Identifier",
-                          "start": 64,
-                          "end": 68,
-                          "name": "json"
-                        },
-                        "computed": false,
-                        "optional": false
-                      },
-                      "arguments": [],
-                      "optional": false
-                    }
-                  }
-                }
-              ],
-              "kind": "const"
+          "type": "CallExpression",
+          "start": 30,
+          "end": 45,
+          "callee": {
+            "type": "MemberExpression",
+            "start": 30,
+            "end": 42,
+            "object": {
+              "type": "Identifier",
+              "start": 30,
+              "end": 35,
+              "name": "store"
             },
-            {
-              "type": "VariableDeclaration",
-              "start": 72,
-              "end": 102,
-              "declarations": [
-                {
-                  "type": "VariableDeclarator",
-                  "start": 78,
-                  "end": 101,
-                  "id": {
-                    "type": "Identifier",
-                    "start": 78,
-                    "end": 82,
-                    "name": "rows"
-                  },
-                  "init": {
-                    "type": "AwaitExpression",
-                    "start": 85,
-                    "end": 101,
-                    "argument": {
-                      "type": "CallExpression",
-                      "start": 91,
-                      "end": 101,
-                      "callee": {
-                        "type": "Identifier",
-                        "start": 91,
-                        "end": 99,
-                        "name": "readRows"
-                      },
-                      "arguments": [],
-                      "optional": false
-                    }
-                  }
-                }
-              ],
-              "kind": "const"
+            "property": {
+              "type": "Identifier",
+              "start": 36,
+              "end": 42,
+              "name": "create"
             },
+            "computed": false,
+            "optional": false
+          },
+          "arguments": [
             {
-              "type": "IfStatement",
-              "start": 103,
-              "end": 169,
-              "test": {
-                "type": "BinaryExpression",
-                "start": 107,
-                "end": 134,
-                "left": {
-                  "type": "MemberExpression",
-                  "start": 107,
-                  "end": 126,
-                  "object": {
-                    "type": "Identifier",
-                    "start": 107,
-                    "end": 110,
-                    "name": "row"
-                  },
-                  "property": {
-                    "type": "Literal",
-                    "start": 111,
-                    "end": 125,
-                    "value": "__ID_FIELD__",
-                    "raw": "\"__ID_FIELD__\""
-                  },
-                  "computed": true,
-                  "optional": false
-                },
-                "operator": "==",
-                "right": {
-                  "type": "Literal",
-                  "start": 130,
-                  "end": 134,
-                  "value": null,
-                  "raw": "null"
-                }
-              },
-              "consequent": {
-                "type": "ExpressionStatement",
-                "start": 136,
-                "end": 169,
-                "expression": {
-                  "type": "AssignmentExpression",
-                  "start": 136,
-                  "end": 168,
-                  "operator": "=",
-                  "left": {
-                    "type": "MemberExpression",
-                    "start": 136,
-                    "end": 155,
-                    "object": {
-                      "type": "Identifier",
-                      "start": 136,
-                      "end": 139,
-                      "name": "row"
-                    },
-                    "property": {
-                      "type": "Literal",
-                      "start": 140,
-                      "end": 154,
-                      "value": "__ID_FIELD__",
-                      "raw": "\"__ID_FIELD__\""
-                    },
-                    "computed": true,
-                    "optional": false
-                  },
-                  "right": {
-                    "type": "CallExpression",
-                    "start": 158,
-                    "end": 168,
-                    "callee": {
-                      "type": "MemberExpression",
-                      "start": 158,
-                      "end": 166,
-                      "object": {
-                        "type": "Identifier",
-                        "start": 158,
-                        "end": 162,
-                        "name": "Date"
-                      },
-                      "property": {
-                        "type": "Identifier",
-                        "start": 163,
-                        "end": 166,
-                        "name": "now"
-                      },
-                      "computed": false,
-                      "optional": false
-                    },
-                    "arguments": [],
-                    "optional": false
-                  }
-                }
-              },
-              "alternate": null
-            },
-            {
-              "type": "ExpressionStatement",
-              "start": 170,
-              "end": 185,
-              "expression": {
-                "type": "CallExpression",
-                "start": 170,
-                "end": 184,
-                "callee": {
-                  "type": "MemberExpression",
-                  "start": 170,
-                  "end": 179,
-                  "object": {
-                    "type": "Identifier",
-                    "start": 170,
-                    "end": 174,
-                    "name": "rows"
-                  },
-                  "property": {
-                    "type": "Identifier",
-                    "start": 175,
-                    "end": 179,
-                    "name": "push"
-                  },
-                  "computed": false,
-                  "optional": false
-                },
-                "arguments": [
-                  {
-                    "type": "Identifier",
-                    "start": 180,
-                    "end": 183,
-                    "name": "row"
-                  }
-                ],
-                "optional": false
-              }
-            },
-            {
-              "type": "ExpressionStatement",
-              "start": 186,
-              "end": 208,
-              "expression": {
-                "type": "AwaitExpression",
-                "start": 186,
-                "end": 207,
-                "argument": {
-                  "type": "CallExpression",
-                  "start": 192,
-                  "end": 207,
-                  "callee": {
-                    "type": "Identifier",
-                    "start": 192,
-                    "end": 201,
-                    "name": "writeRows"
-                  },
-                  "arguments": [
-                    {
-                      "type": "Identifier",
-                      "start": 202,
-                      "end": 206,
-                      "name": "rows"
-                    }
-                  ],
-                  "optional": false
-                }
-              }
-            },
-            {
-              "type": "ReturnStatement",
-              "start": 209,
-              "end": 233,
-              "argument": {
-                "type": "CallExpression",
-                "start": 216,
-                "end": 232,
-                "callee": {
-                  "type": "MemberExpression",
-                  "start": 216,
-                  "end": 222,
-                  "object": {
-                    "type": "Identifier",
-                    "start": 216,
-                    "end": 217,
-                    "name": "c"
-                  },
-                  "property": {
-                    "type": "Identifier",
-                    "start": 218,
-                    "end": 222,
-                    "name": "json"
-                  },
-                  "computed": false,
-                  "optional": false
-                },
-                "arguments": [
-                  {
-                    "type": "Identifier",
-                    "start": 223,
-                    "end": 226,
-                    "name": "row"
-                  },
-                  {
-                    "type": "Literal",
-                    "start": 228,
-                    "end": 231,
-                    "value": 201,
-                    "raw": "201"
-                  }
-                ],
-                "optional": false
-              }
+              "type": "Identifier",
+              "start": 43,
+              "end": 44,
+              "name": "c"
             }
-          ]
+          ],
+          "optional": false
         }
       }
     ],

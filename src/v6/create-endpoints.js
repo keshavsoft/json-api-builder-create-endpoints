@@ -5,14 +5,11 @@ import { generate } from "astring";
 
 const templatesDir = fileURLToPath(new URL("./templates", import.meta.url));
 const skeletonPath = path.join(templatesDir, "crud-skeleton.json");
+const libTemplatePath = path.join(templatesDir, "lib", "jsonStore.json");
 
 function readJson(filePath) {
     if (!fs.existsSync(filePath)) throw new Error(`Required JSON file not found: ${filePath}`);
     return JSON.parse(fs.readFileSync(filePath, "utf8"));
-}
-
-function deepClone(obj) {
-    return JSON.parse(JSON.stringify(obj));
 }
 
 function replaceLiteral(node, targetValue, replacementValue) {
@@ -27,11 +24,51 @@ function replaceLiteral(node, targetValue, replacementValue) {
     }
 }
 
+function toImportPath(fromDir, targetFile) {
+    const rel = path.relative(fromDir, targetFile).split(path.sep).join("/");
+    return rel.startsWith(".") ? rel : `./${rel}`;
+}
+
+function ensureLibFile(outputRoot) {
+    const libDir = path.join(outputRoot, "lib");
+    fs.mkdirSync(libDir, { recursive: true });
+    const targetLib = path.join(libDir, "jsonStore.js");
+    fs.writeFileSync(targetLib, generate(readJson(libTemplatePath)), "utf8");
+    return targetLib;
+}
+
+function buildEndpointAst({ libImport, dataImport, idField, endpoints }) {
+    const ast = readJson(skeletonPath);
+    replaceLiteral(ast, "__LIB_IMPORT__", libImport);
+    replaceLiteral(ast, "__DATA_IMPORT__", dataImport);
+    replaceLiteral(ast, "__ID_FIELD__", idField);
+
+    const operationSnippets = endpoints.map(endpoint => {
+        const method = endpoint.method.toUpperCase();
+        const route = endpoint.path ?? "/";
+        const op = endpoint.operation;
+        const snippetFile = path.join(templatesDir, "snippets", `${op}.json`);
+
+        if (!fs.existsSync(snippetFile)) {
+            throw new Error(`Unsupported endpoint definition: ${method} ${route} (${op})`);
+        }
+
+        const snippet = readJson(snippetFile);
+        replaceLiteral(snippet, "__ROUTE__", route);
+        return snippet;
+    });
+
+    const exportIdx = ast.body.findIndex(n => n.type === "ExportDefaultDeclaration");
+    ast.body.splice(exportIdx >= 0 ? exportIdx : ast.body.length, 0, ...operationSnippets);
+    return ast;
+}
+
 export function createEndpoints(options = {}) {
     const clientRoot = path.resolve(options.clientRoot ?? process.cwd());
     const inputRoot = path.resolve(options.inputRoot ?? path.join(clientRoot, "input"));
     const outputRoot = path.resolve(options.outputRoot ?? path.join(clientRoot, "output"));
     const api = readJson(path.resolve(clientRoot, options.apiPath ?? "input/api.json"));
+    const libFile = ensureLibFile(outputRoot);
     const generated = [];
 
     function visit(node, segments = []) {
@@ -41,45 +78,22 @@ export function createEndpoints(options = {}) {
                 const resource = value.resource;
                 const idField = value.idField ?? "id";
                 const dataFile = value.dataFile ?? `data/${resource}.json`;
-                const sourceData = path.resolve(inputRoot, dataFile.replace(/^data\//, "data/"));
+                const sourceData = path.resolve(inputRoot, dataFile);
                 if (!fs.existsSync(sourceData)) throw new Error(`Data file for ${resource} not found: ${sourceData}`);
+
                 const endpointDir = path.join(outputRoot, ...segments, name);
                 fs.mkdirSync(endpointDir, { recursive: true });
-                const relativeData = path.relative(endpointDir, path.resolve(outputRoot, dataFile)).split(path.sep).join("/");
-                const dataImport = relativeData.startsWith(".") ? relativeData : `./${relativeData}`;
 
-                // 1. Load base CRUD AST skeleton JSON
-                const ast = deepClone(JSON.parse(fs.readFileSync(skeletonPath, "utf8")));
-                replaceLiteral(ast, "__DATA_IMPORT__", dataImport);
+                const ast = buildEndpointAst({
+                    libImport: toImportPath(endpointDir, libFile),
+                    dataImport: toImportPath(endpointDir, path.resolve(outputRoot, dataFile)),
+                    idField,
+                    endpoints: value.endpoints,
+                });
 
-                // 2. Collect operation snippet AST nodes
-                const operationSnippets = [];
-                for (const endpoint of value.endpoints) {
-                    const method = endpoint.method.toUpperCase();
-                    const route = endpoint.path ?? "/";
-                    const op = endpoint.operation;
-                    const snippetFile = path.join(templatesDir, "snippets", `${op}.json`);
-
-                    if (!fs.existsSync(snippetFile)) {
-                        throw new Error(`Unsupported endpoint definition: ${method} ${route} (${op})`);
-                    }
-
-                    const snippet = deepClone(JSON.parse(fs.readFileSync(snippetFile, "utf8")));
-                    replaceLiteral(snippet, "__ROUTE__", route);
-                    replaceLiteral(snippet, "__ID_FIELD__", idField);
-
-                    operationSnippets.push(snippet);
-                }
-
-                const exportIdx = ast.body.findIndex(n => n.type === "ExportDefaultDeclaration");
-                const spliceTarget = exportIdx >= 0 ? exportIdx : ast.body.length;
-                ast.body.splice(spliceTarget, 0, ...operationSnippets);
-
-                // 3. Serialize AST to JavaScript via astring
                 const routeFile = path.join(endpointDir, "end-points.js");
                 fs.writeFileSync(routeFile, generate(ast), "utf8");
 
-                // 4. Copy raw data file
                 const targetData = path.resolve(outputRoot, dataFile);
                 fs.mkdirSync(path.dirname(targetData), { recursive: true });
                 fs.copyFileSync(sourceData, targetData);
