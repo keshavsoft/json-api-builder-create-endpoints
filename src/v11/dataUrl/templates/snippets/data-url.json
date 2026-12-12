@@ -1,0 +1,47 @@
+{
+  "type": "VariableDeclaration",
+  "declarations": [
+    {
+      "type": "VariableDeclarator",
+      "id": {
+        "type": "Identifier",
+        "name": "dataUrl"
+      },
+      "init": {
+        "type": "NewExpression",
+        "callee": {
+          "type": "Identifier",
+          "name": "URL"
+        },
+        "arguments": [
+          {
+            "type": "Literal",
+            "value": "__DATA_IMPORT__",
+            "raw": "\"__DATA_IMPORT__\""
+          },
+          {
+            "type": "MemberExpression",
+            "object": {
+              "type": "MetaProperty",
+              "meta": {
+                "type": "Identifier",
+                "name": "import"
+              },
+              "property": {
+                "type": "Identifier",
+                "name": "meta"
+              }
+            },
+            "property": {
+              "type": "Identifier",
+              "name": "url"
+            },
+            "computed": false,
+            "optional": false
+          }
+        ]
+      }
+    }
+  ],
+  "kind": "const"
+}

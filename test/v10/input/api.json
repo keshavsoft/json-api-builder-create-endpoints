@@ -1,0 +1,23 @@
+{
+  "root": "api",
+  "port": 3000,
+  "routes": {
+    "v2": {
+      "resource": "bookings",
+      "idField": "id",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/",
+          "operation": "list"
+        },
+        {
+          "method": "POST",
+          "path": "/",
+          "operation": "create"
+        }
+      ],
+      "dataFile": "data/bookings.json"
+    }
+  }
+}
