@@ -1,0 +1,209 @@
+{
+  "type": "Program",
+  "start": 0,
+  "end": 231,
+  "body": [
+    {
+      "type": "ImportDeclaration",
+      "start": 0,
+      "end": 44,
+      "specifiers": [
+        {
+          "type": "ImportSpecifier",
+          "start": 9,
+          "end": 17,
+          "imported": {
+            "type": "Identifier",
+            "start": 9,
+            "end": 17,
+            "name": "readFile"
+          },
+          "local": {
+            "type": "Identifier",
+            "start": 9,
+            "end": 17,
+            "name": "readFile"
+          }
+        }
+      ],
+      "source": {
+        "type": "Literal",
+        "start": 25,
+        "end": 43,
+        "value": "node:fs/promises",
+        "raw": "\"node:fs/promises\""
+      },
+      "attributes": []
+    },
+    {
+      "type": "ExportDefaultDeclaration",
+      "start": 106,
+      "end": 230,
+      "declaration": {
+        "type": "FunctionDeclaration",
+        "id": {
+          "type": "Identifier",
+          "start": 136,
+          "end": 140,
+          "name": "list"
+        },
+        "expression": false,
+        "generator": false,
+        "async": false,
+        "params": [
+          {
+            "type": "Identifier",
+            "name": "dataUrl"
+          }
+        ],
+        "body": {
+          "type": "BlockStatement",
+          "body": [
+            {
+              "type": "ReturnStatement",
+              "argument": {
+                "type": "ArrowFunctionExpression",
+                "id": null,
+                "expression": false,
+                "generator": false,
+                "async": true,
+                "params": [
+                  {
+                    "type": "Identifier",
+                    "start": 141,
+                    "end": 142,
+                    "name": "c"
+                  }
+                ],
+                "body": {
+                  "type": "BlockStatement",
+                  "start": 144,
+                  "end": 230,
+                  "body": [
+                    {
+                      "type": "VariableDeclaration",
+                      "start": 148,
+                      "end": 205,
+                      "declarations": [
+                        {
+                          "type": "VariableDeclarator",
+                          "start": 154,
+                          "end": 204,
+                          "id": {
+                            "type": "Identifier",
+                            "start": 154,
+                            "end": 158,
+                            "name": "rows"
+                          },
+                          "init": {
+                            "type": "CallExpression",
+                            "start": 161,
+                            "end": 204,
+                            "callee": {
+                              "type": "MemberExpression",
+                              "start": 161,
+                              "end": 171,
+                              "object": {
+                                "type": "Identifier",
+                                "start": 161,
+                                "end": 165,
+                                "name": "JSON"
+                              },
+                              "property": {
+                                "type": "Identifier",
+                                "start": 166,
+                                "end": 171,
+                                "name": "parse"
+                              },
+                              "computed": false,
+                              "optional": false
+                            },
+                            "arguments": [
+                              {
+                                "type": "AwaitExpression",
+                                "start": 172,
+                                "end": 203,
+                                "argument": {
+                                  "type": "CallExpression",
+                                  "start": 178,
+                                  "end": 203,
+                                  "callee": {
+                                    "type": "Identifier",
+                                    "start": 178,
+                                    "end": 186,
+                                    "name": "readFile"
+                                  },
+                                  "arguments": [
+                                    {
+                                      "type": "Identifier",
+                                      "start": 187,
+                                      "end": 194,
+                                      "name": "dataUrl"
+                                    },
+                                    {
+                                      "type": "Literal",
+                                      "start": 196,
+                                      "end": 202,
+                                      "value": "utf8",
+                                      "raw": "\"utf8\""
+                                    }
+                                  ],
+                                  "optional": false
+                                }
+                              }
+                            ],
+                            "optional": false
+                          }
+                        }
+                      ],
+                      "kind": "const"
+                    },
+                    {
+                      "type": "ReturnStatement",
+                      "start": 208,
+                      "end": 228,
+                      "argument": {
+                        "type": "CallExpression",
+                        "start": 215,
+                        "end": 227,
+                        "callee": {
+                          "type": "MemberExpression",
+                          "start": 215,
+                          "end": 221,
+                          "object": {
+                            "type": "Identifier",
+                            "start": 215,
+                            "end": 216,
+                            "name": "c"
+                          },
+                          "property": {
+                            "type": "Identifier",
+                            "start": 217,
+                            "end": 221,
+                            "name": "json"
+                          },
+                          "computed": false,
+                          "optional": false
+                        },
+                        "arguments": [
+                          {
+                            "type": "Identifier",
+                            "start": 222,
+                            "end": 226,
+                            "name": "rows"
+                          }
+                        ],
+                        "optional": false
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceType": "module"
+}
