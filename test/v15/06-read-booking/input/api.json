@@ -1,0 +1,17 @@
+{
+  "root": "api",
+  "routes": {
+    "v1": {
+      "resource": "bookings",
+      "idField": "id",
+      "dataFile": "data/bookings.json",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/:id",
+          "operation": "read"
+        }
+      ]
+    }
+  }
+}

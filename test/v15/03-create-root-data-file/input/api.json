@@ -1,0 +1,17 @@
+{
+  "root": "api",
+  "routes": {
+    "v1": {
+      "resource": "walkins",
+      "idField": "id",
+      "dataFile": "walkins.json",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/",
+          "operation": "create"
+        }
+      ]
+    }
+  }
+}

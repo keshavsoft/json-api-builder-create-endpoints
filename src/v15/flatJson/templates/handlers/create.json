@@ -1,0 +1,520 @@
+{
+  "type": "Program",
+  "start": 0,
+  "end": 435,
+  "body": [
+    {
+      "type": "ImportDeclaration",
+      "start": 0,
+      "end": 55,
+      "specifiers": [
+        {
+          "type": "ImportSpecifier",
+          "start": 9,
+          "end": 17,
+          "imported": {
+            "type": "Identifier",
+            "start": 9,
+            "end": 17,
+            "name": "readFile"
+          },
+          "local": {
+            "type": "Identifier",
+            "start": 9,
+            "end": 17,
+            "name": "readFile"
+          }
+        },
+        {
+          "type": "ImportSpecifier",
+          "start": 19,
+          "end": 28,
+          "imported": {
+            "type": "Identifier",
+            "start": 19,
+            "end": 28,
+            "name": "writeFile"
+          },
+          "local": {
+            "type": "Identifier",
+            "start": 19,
+            "end": 28,
+            "name": "writeFile"
+          }
+        }
+      ],
+      "source": {
+        "type": "Literal",
+        "start": 36,
+        "end": 54,
+        "value": "node:fs/promises",
+        "raw": "\"node:fs/promises\""
+      },
+      "attributes": []
+    },
+    {
+      "type": "ExportDefaultDeclaration",
+      "start": 117,
+      "end": 434,
+      "declaration": {
+        "type": "FunctionDeclaration",
+        "id": {
+          "type": "Identifier",
+          "start": 147,
+          "end": 153,
+          "name": "create"
+        },
+        "expression": false,
+        "generator": false,
+        "async": false,
+        "params": [
+          {
+            "type": "Identifier",
+            "name": "dataFileUrl"
+          }
+        ],
+        "body": {
+          "type": "BlockStatement",
+          "body": [
+            {
+              "type": "ReturnStatement",
+              "argument": {
+                "type": "ArrowFunctionExpression",
+                "id": null,
+                "expression": false,
+                "generator": false,
+                "async": true,
+                "params": [
+                  {
+                    "type": "Identifier",
+                    "start": 154,
+                    "end": 155,
+                    "name": "c"
+                  }
+                ],
+                "body": {
+                  "type": "BlockStatement",
+                  "start": 157,
+                  "end": 434,
+                  "body": [
+                    {
+                      "type": "VariableDeclaration",
+                      "start": 161,
+                      "end": 192,
+                      "declarations": [
+                        {
+                          "type": "VariableDeclarator",
+                          "start": 167,
+                          "end": 191,
+                          "id": {
+                            "type": "Identifier",
+                            "start": 167,
+                            "end": 170,
+                            "name": "row"
+                          },
+                          "init": {
+                            "type": "AwaitExpression",
+                            "start": 173,
+                            "end": 191,
+                            "argument": {
+                              "type": "CallExpression",
+                              "start": 179,
+                              "end": 191,
+                              "callee": {
+                                "type": "MemberExpression",
+                                "start": 179,
+                                "end": 189,
+                                "object": {
+                                  "type": "MemberExpression",
+                                  "start": 179,
+                                  "end": 184,
+                                  "object": {
+                                    "type": "Identifier",
+                                    "start": 179,
+                                    "end": 180,
+                                    "name": "c"
+                                  },
+                                  "property": {
+                                    "type": "Identifier",
+                                    "start": 181,
+                                    "end": 184,
+                                    "name": "req"
+                                  },
+                                  "computed": false,
+                                  "optional": false
+                                },
+                                "property": {
+                                  "type": "Identifier",
+                                  "start": 185,
+                                  "end": 189,
+                                  "name": "json"
+                                },
+                                "computed": false,
+                                "optional": false
+                              },
+                              "arguments": [],
+                              "optional": false
+                            }
+                          }
+                        }
+                      ],
+                      "kind": "const"
+                    },
+                    {
+                      "type": "VariableDeclaration",
+                      "start": 195,
+                      "end": 252,
+                      "declarations": [
+                        {
+                          "type": "VariableDeclarator",
+                          "start": 201,
+                          "end": 251,
+                          "id": {
+                            "type": "Identifier",
+                            "start": 201,
+                            "end": 205,
+                            "name": "rows"
+                          },
+                          "init": {
+                            "type": "CallExpression",
+                            "start": 208,
+                            "end": 251,
+                            "callee": {
+                              "type": "MemberExpression",
+                              "start": 208,
+                              "end": 218,
+                              "object": {
+                                "type": "Identifier",
+                                "start": 208,
+                                "end": 212,
+                                "name": "JSON"
+                              },
+                              "property": {
+                                "type": "Identifier",
+                                "start": 213,
+                                "end": 218,
+                                "name": "parse"
+                              },
+                              "computed": false,
+                              "optional": false
+                            },
+                            "arguments": [
+                              {
+                                "type": "AwaitExpression",
+                                "start": 219,
+                                "end": 250,
+                                "argument": {
+                                  "type": "CallExpression",
+                                  "start": 225,
+                                  "end": 250,
+                                  "callee": {
+                                    "type": "Identifier",
+                                    "start": 225,
+                                    "end": 233,
+                                    "name": "readFile"
+                                  },
+                                  "arguments": [
+                                    {
+                                      "type": "Identifier",
+                                      "start": 234,
+                                      "end": 241,
+                                      "name": "dataFileUrl"
+                                    },
+                                    {
+                                      "type": "Literal",
+                                      "start": 243,
+                                      "end": 249,
+                                      "value": "utf8",
+                                      "raw": "\"utf8\""
+                                    }
+                                  ],
+                                  "optional": false
+                                }
+                              }
+                            ],
+                            "optional": false
+                          }
+                        }
+                      ],
+                      "kind": "const"
+                    },
+                    {
+                      "type": "IfStatement",
+                      "start": 255,
+                      "end": 321,
+                      "test": {
+                        "type": "BinaryExpression",
+                        "start": 259,
+                        "end": 286,
+                        "left": {
+                          "type": "MemberExpression",
+                          "start": 259,
+                          "end": 278,
+                          "object": {
+                            "type": "Identifier",
+                            "start": 259,
+                            "end": 262,
+                            "name": "row"
+                          },
+                          "property": {
+                            "type": "Literal",
+                            "start": 263,
+                            "end": 277,
+                            "value": "__ID_FIELD__",
+                            "raw": "\"__ID_FIELD__\""
+                          },
+                          "computed": true,
+                          "optional": false
+                        },
+                        "operator": "==",
+                        "right": {
+                          "type": "Literal",
+                          "start": 282,
+                          "end": 286,
+                          "value": null,
+                          "raw": "null"
+                        }
+                      },
+                      "consequent": {
+                        "type": "ExpressionStatement",
+                        "start": 288,
+                        "end": 321,
+                        "expression": {
+                          "type": "AssignmentExpression",
+                          "start": 288,
+                          "end": 320,
+                          "operator": "=",
+                          "left": {
+                            "type": "MemberExpression",
+                            "start": 288,
+                            "end": 307,
+                            "object": {
+                              "type": "Identifier",
+                              "start": 288,
+                              "end": 291,
+                              "name": "row"
+                            },
+                            "property": {
+                              "type": "Literal",
+                              "start": 292,
+                              "end": 306,
+                              "value": "__ID_FIELD__",
+                              "raw": "\"__ID_FIELD__\""
+                            },
+                            "computed": true,
+                            "optional": false
+                          },
+                          "right": {
+                            "type": "CallExpression",
+                            "start": 310,
+                            "end": 320,
+                            "callee": {
+                              "type": "MemberExpression",
+                              "start": 310,
+                              "end": 318,
+                              "object": {
+                                "type": "Identifier",
+                                "start": 310,
+                                "end": 314,
+                                "name": "Date"
+                              },
+                              "property": {
+                                "type": "Identifier",
+                                "start": 315,
+                                "end": 318,
+                                "name": "now"
+                              },
+                              "computed": false,
+                              "optional": false
+                            },
+                            "arguments": [],
+                            "optional": false
+                          }
+                        }
+                      },
+                      "alternate": null
+                    },
+                    {
+                      "type": "ExpressionStatement",
+                      "start": 324,
+                      "end": 339,
+                      "expression": {
+                        "type": "CallExpression",
+                        "start": 324,
+                        "end": 338,
+                        "callee": {
+                          "type": "MemberExpression",
+                          "start": 324,
+                          "end": 333,
+                          "object": {
+                            "type": "Identifier",
+                            "start": 324,
+                            "end": 328,
+                            "name": "rows"
+                          },
+                          "property": {
+                            "type": "Identifier",
+                            "start": 329,
+                            "end": 333,
+                            "name": "push"
+                          },
+                          "computed": false,
+                          "optional": false
+                        },
+                        "arguments": [
+                          {
+                            "type": "Identifier",
+                            "start": 334,
+                            "end": 337,
+                            "name": "row"
+                          }
+                        ],
+                        "optional": false
+                      }
+                    },
+                    {
+                      "type": "ExpressionStatement",
+                      "start": 342,
+                      "end": 405,
+                      "expression": {
+                        "type": "AwaitExpression",
+                        "start": 342,
+                        "end": 404,
+                        "argument": {
+                          "type": "CallExpression",
+                          "start": 348,
+                          "end": 404,
+                          "callee": {
+                            "type": "Identifier",
+                            "start": 348,
+                            "end": 357,
+                            "name": "writeFile"
+                          },
+                          "arguments": [
+                            {
+                              "type": "Identifier",
+                              "start": 358,
+                              "end": 365,
+                              "name": "dataFileUrl"
+                            },
+                            {
+                              "type": "BinaryExpression",
+                              "start": 367,
+                              "end": 403,
+                              "left": {
+                                "type": "CallExpression",
+                                "start": 367,
+                                "end": 396,
+                                "callee": {
+                                  "type": "MemberExpression",
+                                  "start": 367,
+                                  "end": 381,
+                                  "object": {
+                                    "type": "Identifier",
+                                    "start": 367,
+                                    "end": 371,
+                                    "name": "JSON"
+                                  },
+                                  "property": {
+                                    "type": "Identifier",
+                                    "start": 372,
+                                    "end": 381,
+                                    "name": "stringify"
+                                  },
+                                  "computed": false,
+                                  "optional": false
+                                },
+                                "arguments": [
+                                  {
+                                    "type": "Identifier",
+                                    "start": 382,
+                                    "end": 386,
+                                    "name": "rows"
+                                  },
+                                  {
+                                    "type": "Literal",
+                                    "start": 388,
+                                    "end": 392,
+                                    "value": null,
+                                    "raw": "null"
+                                  },
+                                  {
+                                    "type": "Literal",
+                                    "start": 394,
+                                    "end": 395,
+                                    "value": 2,
+                                    "raw": "2"
+                                  }
+                                ],
+                                "optional": false
+                              },
+                              "operator": "+",
+                              "right": {
+                                "type": "Literal",
+                                "start": 399,
+                                "end": 403,
+                                "value": "\n",
+                                "raw": "\"\\n\""
+                              }
+                            }
+                          ],
+                          "optional": false
+                        }
+                      }
+                    },
+                    {
+                      "type": "ReturnStatement",
+                      "start": 408,
+                      "end": 432,
+                      "argument": {
+                        "type": "CallExpression",
+                        "start": 415,
+                        "end": 431,
+                        "callee": {
+                          "type": "MemberExpression",
+                          "start": 415,
+                          "end": 421,
+                          "object": {
+                            "type": "Identifier",
+                            "start": 415,
+                            "end": 416,
+                            "name": "c"
+                          },
+                          "property": {
+                            "type": "Identifier",
+                            "start": 417,
+                            "end": 421,
+                            "name": "json"
+                          },
+                          "computed": false,
+                          "optional": false
+                        },
+                        "arguments": [
+                          {
+                            "type": "Identifier",
+                            "start": 422,
+                            "end": 425,
+                            "name": "row"
+                          },
+                          {
+                            "type": "Literal",
+                            "start": 427,
+                            "end": 430,
+                            "value": 201,
+                            "raw": "201"
+                          }
+                        ],
+                        "optional": false
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceType": "module"
+}
