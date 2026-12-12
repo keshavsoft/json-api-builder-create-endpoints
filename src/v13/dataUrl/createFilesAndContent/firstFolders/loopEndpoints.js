@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { generate } from "astring";
 
-const templatesDir = fileURLToPath(new URL("../templates", import.meta.url));
+const templatesDir = fileURLToPath(new URL("../../templates", import.meta.url));
 
 function readJson(filePath) {
     if (!fs.existsSync(filePath)) throw new Error(`Required JSON file not found: ${filePath}`);
@@ -36,11 +36,7 @@ function writeHandlerFile({ handlersDir, idField, op }) {
     return handlerFile;
 }
 
-function startFunc({ handlersDir, targetData, sourceData, endpoints, idField }) {
-    fs.mkdirSync(handlersDir, { recursive: true });
-    fs.mkdirSync(path.dirname(targetData), { recursive: true });
-    fs.copyFileSync(sourceData, targetData);
-
+function startFunc({ handlersDir, endpoints, idField }) {
     const writtenOps = new Set();
     for (const endpoint of endpoints) {
         if (!writtenOps.has(endpoint.operation)) {

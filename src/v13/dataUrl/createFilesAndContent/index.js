@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import firstFolders from "./firstFolders.js";
+import firstFolders from "./firstFolders/index.js";
 import routeFile from "./routeFile.js";
 
 function startFunc({ outputRoot, inputRoot, value, generated, segments, name }) {
