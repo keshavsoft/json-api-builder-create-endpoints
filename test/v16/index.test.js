@@ -13,17 +13,18 @@ const sourceRoot = builderInput?.treeConfigPath;
 const tree = builderInput?.content.treeJson;
 const templates = builderInput?.templates;
 const outputRoot = path.resolve("test/v16/output");
+const apiJson = builderInput?.content?.openapiJson;
 
 test("v9 builds application with dataUrl style", () => {
     createFolders({ tree, outputRoot });
     createFiles({ tree, outputRoot });
     insertContent({ tree, outputRoot, templates });
     hookRoutes({ tree, outputRoot, sourceRoot });
-    buildApp({ apiJson: builderInput?.content?.openapiJson, outputRoot });
+    buildApp({ apiJson, outputRoot });
 
     const result = createEndpoints({
         outputRoot,
-        inputRoot
+        api: apiJson
     });
 
     console.log("--> v9 Complete application generated at:", result);

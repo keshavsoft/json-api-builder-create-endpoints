@@ -7,8 +7,7 @@ function readJson(filePath) {
     return JSON.parse(fs.readFileSync(filePath, "utf8"));
 }
 
-function startFunc({ outputRoot, inputRoot }) {
-    const api = readJson(path.resolve(inputRoot, "api.json"));
+function startFunc({ outputRoot, inputRoot, api }) {
     const generated = [];
 
     function visit(node, segments = []) {
@@ -27,7 +26,8 @@ function startFunc({ outputRoot, inputRoot }) {
         };
     };
 
-    visit(api.routes, [api.root ?? "api"]);
+    visit(api?.routes, [api?.root]);
+
     return { generated, outputRoot };
 };
 
