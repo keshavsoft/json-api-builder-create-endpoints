@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { generate } from "astring";
 
-const templatesDir = fileURLToPath(new URL("../../templates", import.meta.url));
+const templatesDir = fileURLToPath(new URL("../../../templates", import.meta.url));
 
 function readJson(filePath) {
     if (!fs.existsSync(filePath)) throw new Error(`Required JSON file not found: ${filePath}`);
@@ -22,7 +22,7 @@ function replaceLiteral(node, targetValue, replacementValue) {
     }
 }
 
-function writeHandlerFile({ handlersDir, idField, op }) {
+function startFunc({ handlersDir, idField, op }) {
     const handlerTemplate = path.join(templatesDir, "handlers", `${op}.json`);
     if (!fs.existsSync(handlerTemplate)) {
         throw new Error(`Unsupported endpoint operation: ${op}`);
@@ -34,20 +34,6 @@ function writeHandlerFile({ handlersDir, idField, op }) {
     const handlerFile = path.join(handlersDir, `${op}.js`);
     fs.writeFileSync(handlerFile, generate(ast), "utf8");
     return handlerFile;
-}
-
-function startFunc({ handlersDir, endpoints, idField }) {
-    const writtenOps = new Set();
-    for (const endpoint of endpoints) {
-        if (!writtenOps.has(endpoint.operation)) {
-            writtenOps.add(endpoint.operation);
-            writeHandlerFile({
-                handlersDir,
-                idField,
-                op: endpoint.operation,
-            });
-        }
-    };
 };
 
 export default startFunc;
