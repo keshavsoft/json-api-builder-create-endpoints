@@ -1,16 +1,17 @@
-import fsRoutes from "./endpoints/fs/routes.js";
-import {serve} from "@hono/node-server";
-import {pathToFileURL} from "node:url";
+import { serve } from "@hono/node-server";
+import { pathToFileURL } from "node:url";
 import path from "node:path";
 import apiRoutes from "./api/routes.js";
-import {Hono} from "hono";
-import {serveStatic} from '@hono/node-server/serve-static';
+import { Hono } from "hono";
+import { serveStatic } from '@hono/node-server/serve-static';
+const input = {
+  dataRoot: "./data"
+};
 const app = new Hono();
 app.use('/*', serveStatic({
   root: './public'
 }));
-app.route("/api", apiRoutes);
-app.route("/fs", fsRoutes);
+app.route("/api", apiRoutes(input));
 export default app;
 export function startServer(port = Number(process.env.PORT ?? 3000)) {
   return serve({
