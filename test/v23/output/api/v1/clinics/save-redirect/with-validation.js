@@ -5,7 +5,7 @@ export default function redirectWithValidation(input) {
   const dataFilePath = resolveDataFile(input);
   return async c => {
     const row = await c.req.parseBody();
-    const backPath = getSafeRefererPath(c, "/fromHtml/redirect-with-validation/");
+    const backPath = getSafeRefererPath(c, "/create/fromHtml/redirect-with-validation/");
 
     if (!String(row.patientName ?? "").trim()) {
       return c.redirect(`${backPath}?error=patientName_required`, 303);

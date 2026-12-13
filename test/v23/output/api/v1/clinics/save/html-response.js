@@ -29,8 +29,8 @@ export default function saveHtmlResponse(input) {
       <p class="mb-1"><strong>Patient Name:</strong> ${escapeHtml(created.patientName)}</p>
       <p class="mb-0"><strong>Mobile:</strong> ${escapeHtml(created.mobile)}</p>
     </div>
-    <a class="btn btn-primary" href="/fromHtml/save-html-response/">Back to Form</a>
-    <a class="btn btn-outline-secondary" href="/fromHtml/">Menu</a>
+    <a class="btn btn-primary" href="/create/fromHtml/save-html-response/">Back to Form</a>
+    <a class="btn btn-outline-secondary" href="/create/fromHtml/">Menu</a>
   </main>
 </body>
 </html>`, 201);

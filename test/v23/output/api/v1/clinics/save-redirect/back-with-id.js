@@ -6,7 +6,7 @@ export default function redirectBackWithId(input) {
   return async c => {
     const row = await c.req.parseBody();
     const created = await appendRow(dataFilePath, row);
-    const backPath = getSafeRefererPath(c, "/fromHtml/redirect-back-with-id/");
+    const backPath = getSafeRefererPath(c, "/create/fromHtml/redirect-back-with-id/");
     return c.redirect(`${backPath}?saved=1&id=${encodeURIComponent(created.id)}`, 303);
   };
 }

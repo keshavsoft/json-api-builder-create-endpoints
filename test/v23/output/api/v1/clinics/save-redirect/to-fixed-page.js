@@ -5,6 +5,6 @@ export default function redirectToFixedPage(input) {
   return async c => {
     const row = await c.req.parseBody();
     await appendRow(dataFilePath, row);
-    return c.redirect("/fromHtml/redirect-to-fixed-page/?saved=1", 303);
+    return c.redirect("/create/fromHtml/redirect-to-fixed-page/?saved=1", 303);
   };
 }

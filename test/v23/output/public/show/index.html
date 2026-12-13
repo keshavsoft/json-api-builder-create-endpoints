@@ -20,8 +20,18 @@
 
 <body class="py-5">
     <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+            <div>
+                <h1 class="h4 mb-0">Clinics — Show Records</h1>
+                <small class="text-muted">Live table loaded from <code>GET /api/v1/clinics</code></small>
+            </div>
+            <div class="d-flex gap-2">
+                <a class="btn btn-sm btn-outline-secondary" href="/">&larr; Home</a>
+                <a class="btn btn-sm btn-success" href="/create/fromHtml/redirect-to-show/">+ Zero-JS Create</a>
+                <a class="btn btn-sm btn-outline-primary" href="/create/">All Create Flavors</a>
+            </div>
+        </div>
         <div id="table-container-1"></div>
-
     </div>
 
     <!-- V20 Table Bundle -->

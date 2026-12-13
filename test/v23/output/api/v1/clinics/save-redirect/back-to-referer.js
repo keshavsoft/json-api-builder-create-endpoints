@@ -6,7 +6,7 @@ export default function redirectBackToReferer(input) {
   return async c => {
     const row = await c.req.parseBody();
     await appendRow(dataFilePath, row);
-    const backPath = getSafeRefererPath(c, "/fromHtml/redirect-back-to-referer/");
+    const backPath = getSafeRefererPath(c, "/create/fromHtml/redirect-back-to-referer/");
     return c.redirect(`${backPath}?saved=1`, 303);
   };
 }

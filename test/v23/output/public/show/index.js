@@ -1,10 +1,13 @@
 import columns from "./columns.json" with { type: "json" };
 
 async function getData() {
-    const response = await fetch("http://localhost:3000/api/v1/clinics");
+    const response = await fetch("/api/v1/clinics");
+    if (!response.ok) {
+        throw new Error(`HTTP error! Status: ${response.status}`);
+    }
     const data = await response.json();
     console.log(data);
-    return await data;
+    return data;
 };
 
 const start = async () => {
