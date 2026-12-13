@@ -1,13 +1,10 @@
-import { readRows, resolveDataFile, writeRows } from "./dataStore.js";
+import { appendRow, resolveDataFile } from "./dataStore.js";
 
 export default function create(input) {
   const dataFilePath = resolveDataFile(input);
   return async c => {
     const row = await c.req.json();
-    const rows = await readRows(dataFilePath);
-    if (row["id"] == null) row["id"] = Date.now();
-    rows.push(row);
-    await writeRows(dataFilePath, rows);
-    return c.json(row, 201);
+    const created = await appendRow(dataFilePath, row);
+    return c.json(created, 201);
   };
 }

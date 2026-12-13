@@ -21,3 +21,12 @@ export async function writeRows(dataFilePath, rows) {
   await mkdir(path.dirname(dataFilePath), { recursive: true });
   await writeFile(dataFilePath, JSON.stringify(rows, null, 2) + "\n");
 }
+
+/** Assigns an id if missing, appends the row, persists it, and returns it. */
+export async function appendRow(dataFilePath, row) {
+  const rows = await readRows(dataFilePath);
+  if (row["id"] == null) row["id"] = Date.now();
+  rows.push(row);
+  await writeRows(dataFilePath, rows);
+  return row;
+}
