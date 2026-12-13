@@ -1,11 +1,28 @@
-import { initSaveForm, postAndDisplay } from "../shared/initSaveForm.js";
+const formEl = document.getElementById("clinic-form");
+const resultEl = document.getElementById("submit-result");
 
-initSaveForm({
-    onSubmit: (formEl) => {
-        const payload = Object.fromEntries(new FormData(formEl).entries());
-        postAndDisplay("/api/v1/clinics/save/json", {
+formEl?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const payload = Object.fromEntries(new FormData(formEl).entries());
+
+    try {
+        const response = await fetch("/api/v1/clinics/save/json", {
+            method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
+            body: JSON.stringify(payload),
         });
+        if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+        const result = await response.json();
+        console.log("Success:", result);
+        if (resultEl) resultEl.textContent = JSON.stringify(result, null, 2);
+    } catch (error) {
+        console.error("Request failed:", error);
+        if (resultEl) resultEl.textContent = `Error: ${error.message}`;
     }
+});
+
+formEl?.addEventListener("reset", () => {
+    if (resultEl) resultEl.textContent = "Form reset.";
 });
