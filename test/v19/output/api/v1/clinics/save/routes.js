@@ -1,21 +1,14 @@
 import { Hono } from "hono";
-import { createSaveHandler } from "./saveHandler.js";
-
-const SAVE_MODES = [
-  { path: "/json", parse: c => c.req.json() },
-  { path: "/formdata", parse: c => c.req.parseBody() },
-  { path: "/urlencoded", parse: c => c.req.parseBody() },
-  {
-    path: "/native",
-    parse: c => c.req.parseBody(),
-    respond: c => c.redirect("/save-native/?saved=1", 303),
-  },
-];
+import jsonHandler from "./json.js";
+import formdataHandler from "./formdata.js";
+import urlencodedHandler from "./urlencoded.js";
+import nativeHandler from "./native.js";
 
 export default function saveRoutes(input) {
   const routes = new Hono();
-  for (const { path, parse, respond } of SAVE_MODES) {
-    routes.post(path, createSaveHandler(input, parse, respond));
-  }
+  routes.post("/json", jsonHandler(input));
+  routes.post("/formdata", formdataHandler(input));
+  routes.post("/urlencoded", urlencodedHandler(input));
+  routes.post("/native", nativeHandler(input));
   return routes;
 }
