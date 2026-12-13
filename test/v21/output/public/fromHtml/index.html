@@ -50,7 +50,7 @@
                             <h2 class="h5 mb-0">2. Raw FormData</h2>
                             <span class="badge text-bg-success">multipart/form-data</span>
                         </div>
-                        <p class="text-muted small flex-grow-1">Sends the static HTML form's <code>new FormData(form)</code> directly via <code>fetch</code> without conversion.</p>
+                        <p class="text-muted small flex-grow-1">Native HTML <code>&lt;form method="POST" enctype="multipart/form-data"&gt;</code> with zero JavaScript.</p>
                         <div class="d-flex justify-content-between align-items-center mt-2">
                             <code class="small">POST /api/v1/clinics/save/formdata</code>
                             <a class="btn btn-sm btn-success" href="./save-formdata/">Open</a>
@@ -66,7 +66,7 @@
                             <h2 class="h5 mb-0">3. URL-Encoded</h2>
                             <span class="badge text-bg-info">x-www-form-urlencoded</span>
                         </div>
-                        <p class="text-muted small flex-grow-1">Encodes static HTML form fields with <code>URLSearchParams</code> and posts via <code>fetch</code>.</p>
+                        <p class="text-muted small flex-grow-1">Native HTML <code>&lt;form method="POST" enctype="application/x-www-form-urlencoded"&gt;</code> with zero JavaScript.</p>
                         <div class="d-flex justify-content-between align-items-center mt-2">
                             <code class="small">POST /api/v1/clinics/save/urlencoded</code>
                             <a class="btn btn-sm btn-info text-white" href="./save-urlencoded/">Open</a>

@@ -28,7 +28,7 @@
                 <small class="text-muted">Static HTML form converted to JSON and posted via fetch.</small>
             </div>
             <div class="card-body">
-                <form id="clinic-form">
+                <form id="clinic-form" action="/api/v1/clinics/save/json" method="POST">
                     <div class="mb-3">
                         <label for="patientName" class="form-label">patientName</label>
                         <input type="text" class="form-control" id="patientName" name="patientName" placeholder="Enter patientName..." required>

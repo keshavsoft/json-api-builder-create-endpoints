@@ -6,8 +6,8 @@ formEl?.addEventListener("submit", async (event) => {
     const payload = Object.fromEntries(new FormData(formEl).entries());
 
     try {
-        const response = await fetch("/api/v1/clinics/save/json", {
-            method: "POST",
+        const response = await fetch(formEl.action, {
+            method: formEl.method,
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),
         });

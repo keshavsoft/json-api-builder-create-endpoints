@@ -3,11 +3,13 @@ const resultEl = document.getElementById("submit-result");
 
 formEl?.addEventListener("submit", async (event) => {
     event.preventDefault();
+    const payload = Object.fromEntries(new FormData(formEl).entries());
 
     try {
-        const response = await fetch("/api/v1/clinics/save/urlencoded", {
-            method: "POST",
-            body: new URLSearchParams(new FormData(formEl)),
+        const response = await fetch(formEl.action, {
+            method: formEl.method,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
         });
         if (!response.ok) {
             throw new Error(`HTTP error! Status: ${response.status}`);

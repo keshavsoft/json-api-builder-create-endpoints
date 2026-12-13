@@ -25,10 +25,10 @@
         <div class="card">
             <div class="card-header">
                 <h1 class="h5 mb-0">Add a new item (Raw FormData)</h1>
-                <small class="text-muted">Static HTML form sent directly as multipart FormData via fetch.</small>
+                <small class="text-muted">Static HTML form submitting multipart/form-data directly via action and method="POST".</small>
             </div>
             <div class="card-body">
-                <form id="clinic-form">
+                <form id="clinic-form" action="/api/v1/clinics/save/formdata" method="POST" enctype="multipart/form-data">
                     <div class="mb-3">
                         <label for="patientName" class="form-label">patientName</label>
                         <input type="text" class="form-control" id="patientName" name="patientName" placeholder="Enter patientName..." required>
@@ -47,8 +47,6 @@
 
         <pre id="submit-result" class="mt-3 p-3 bg-white border rounded">Ready (POST /api/v1/clinics/save/formdata)</pre>
     </main>
-
-    <script type="module" src="./index.js"></script>
 </body>
 
 </html>
