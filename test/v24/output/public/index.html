@@ -24,13 +24,14 @@
             </p>
             <div class="d-flex flex-wrap gap-2">
                 <a class="btn btn-success" href="/create/fromHtml/redirect-to-show/">Try Zero-JS Create &rarr; Show</a>
+                <a class="btn btn-primary" href="/CreateAndShow/">Try 100% JS CreateAndShow</a>
                 <a class="btn btn-outline-primary" href="/show/">Open Show Table</a>
                 <a class="btn btn-outline-secondary" href="/create/">Explore All Create Flavors</a>
             </div>
         </div>
 
         <div class="row g-3">
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <div class="card h-100 story-card">
                     <div class="card-body d-flex flex-column">
                         <span class="badge text-bg-primary align-self-start mb-2">1. Create</span>
@@ -41,7 +42,7 @@
                 </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <div class="card h-100 story-card">
                     <div class="card-body d-flex flex-column">
                         <span class="badge text-bg-info text-white align-self-start mb-2">2. Show</span>
@@ -52,10 +53,21 @@
                 </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-3">
+                <div class="card h-100 story-card border-primary">
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge text-bg-primary align-self-start mb-2">3. CreateAndShow</span>
+                        <h2 class="h5 mb-2">JS SPA (<code>/CreateAndShow/</code>)</h2>
+                        <p class="text-muted small flex-grow-1">Single-page Form + Table powered solely by <code>POST /save/json</code> and <code>GET /api/v1/clinics</code>.</p>
+                        <a class="btn btn-sm btn-primary align-self-start" href="/CreateAndShow/">Open CreateAndShow</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
                 <div class="card h-100 story-card">
                     <div class="card-body d-flex flex-column">
-                        <span class="badge text-bg-dark align-self-start mb-2">3. Backend API</span>
+                        <span class="badge text-bg-dark align-self-start mb-2">4. Backend API</span>
                         <h2 class="h5 mb-2">JSON Data (<code>/api/v1/clinics</code>)</h2>
                         <p class="text-muted small flex-grow-1">Single-task endpoints under <code>save/</code> and <code>save-redirect/</code> backed by <code>data/clinics.json</code>.</p>
                         <a class="btn btn-sm btn-outline-dark align-self-start" href="/api/v1/clinics" target="_blank" rel="noopener">View Raw JSON</a>
