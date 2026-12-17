@@ -1,0 +1,475 @@
+{
+  "type": "Program",
+  "start": 0,
+  "end": 430,
+  "body": [
+    {
+      "type": "ImportDeclaration",
+      "start": 0,
+      "end": 28,
+      "specifiers": [
+        {
+          "type": "ImportSpecifier",
+          "start": 9,
+          "end": 13,
+          "imported": {
+            "type": "Identifier",
+            "start": 9,
+            "end": 13,
+            "name": "Hono"
+          },
+          "local": {
+            "type": "Identifier",
+            "start": 9,
+            "end": 13,
+            "name": "Hono"
+          }
+        }
+      ],
+      "source": {
+        "type": "Literal",
+        "start": 21,
+        "end": 27,
+        "value": "hono",
+        "raw": "\"hono\""
+      },
+      "attributes": []
+    },
+    {
+      "type": "ImportDeclaration",
+      "start": 29,
+      "end": 73,
+      "specifiers": [
+        {
+          "type": "ImportSpecifier",
+          "start": 38,
+          "end": 46,
+          "imported": {
+            "type": "Identifier",
+            "start": 38,
+            "end": 46,
+            "name": "readFile"
+          },
+          "local": {
+            "type": "Identifier",
+            "start": 38,
+            "end": 46,
+            "name": "readFile"
+          }
+        }
+      ],
+      "source": {
+        "type": "Literal",
+        "start": 54,
+        "end": 72,
+        "value": "node:fs/promises",
+        "raw": "\"node:fs/promises\""
+      },
+      "attributes": []
+    },
+    {
+      "type": "ImportDeclaration",
+      "start": 74,
+      "end": 115,
+      "specifiers": [
+        {
+          "type": "ImportSpecifier",
+          "start": 83,
+          "end": 96,
+          "imported": {
+            "type": "Identifier",
+            "start": 83,
+            "end": 96,
+            "name": "fileURLToPath"
+          },
+          "local": {
+            "type": "Identifier",
+            "start": 83,
+            "end": 96,
+            "name": "fileURLToPath"
+          }
+        }
+      ],
+      "source": {
+        "type": "Literal",
+        "start": 104,
+        "end": 114,
+        "value": "node:url",
+        "raw": "\"node:url\""
+      },
+      "attributes": []
+    },
+    {
+      "type": "ImportDeclaration",
+      "start": 116,
+      "end": 145,
+      "specifiers": [
+        {
+          "type": "ImportDefaultSpecifier",
+          "start": 123,
+          "end": 127,
+          "local": {
+            "type": "Identifier",
+            "start": 123,
+            "end": 127,
+            "name": "path"
+          }
+        }
+      ],
+      "source": {
+        "type": "Literal",
+        "start": 133,
+        "end": 144,
+        "value": "node:path",
+        "raw": "\"node:path\""
+      },
+      "attributes": []
+    },
+    {
+      "type": "VariableDeclaration",
+      "start": 147,
+      "end": 173,
+      "declarations": [
+        {
+          "type": "VariableDeclarator",
+          "start": 153,
+          "end": 172,
+          "id": {
+            "type": "Identifier",
+            "start": 153,
+            "end": 159,
+            "name": "routes"
+          },
+          "init": {
+            "type": "NewExpression",
+            "start": 162,
+            "end": 172,
+            "callee": {
+              "type": "Identifier",
+              "start": 166,
+              "end": 170,
+              "name": "Hono"
+            },
+            "arguments": []
+          }
+        }
+      ],
+      "kind": "const"
+    },
+    {
+      "type": "VariableDeclaration",
+      "start": 174,
+      "end": 269,
+      "declarations": [
+        {
+          "type": "VariableDeclarator",
+          "start": 180,
+          "end": 268,
+          "id": {
+            "type": "Identifier",
+            "start": 180,
+            "end": 188,
+            "name": "dataPath"
+          },
+          "init": {
+            "type": "CallExpression",
+            "start": 191,
+            "end": 268,
+            "callee": {
+              "type": "MemberExpression",
+              "start": 191,
+              "end": 203,
+              "object": {
+                "type": "Identifier",
+                "start": 191,
+                "end": 195,
+                "name": "path"
+              },
+              "property": {
+                "type": "Identifier",
+                "start": 196,
+                "end": 203,
+                "name": "resolve"
+              },
+              "computed": false,
+              "optional": false
+            },
+            "arguments": [
+              {
+                "type": "CallExpression",
+                "start": 204,
+                "end": 248,
+                "callee": {
+                  "type": "MemberExpression",
+                  "start": 204,
+                  "end": 216,
+                  "object": {
+                    "type": "Identifier",
+                    "start": 204,
+                    "end": 208,
+                    "name": "path"
+                  },
+                  "property": {
+                    "type": "Identifier",
+                    "start": 209,
+                    "end": 216,
+                    "name": "dirname"
+                  },
+                  "computed": false,
+                  "optional": false
+                },
+                "arguments": [
+                  {
+                    "type": "CallExpression",
+                    "start": 217,
+                    "end": 247,
+                    "callee": {
+                      "type": "Identifier",
+                      "start": 217,
+                      "end": 230,
+                      "name": "fileURLToPath"
+                    },
+                    "arguments": [
+                      {
+                        "type": "MemberExpression",
+                        "start": 231,
+                        "end": 246,
+                        "object": {
+                          "type": "MetaProperty",
+                          "start": 231,
+                          "end": 242,
+                          "meta": {
+                            "type": "Identifier",
+                            "start": 231,
+                            "end": 237,
+                            "name": "import"
+                          },
+                          "property": {
+                            "type": "Identifier",
+                            "start": 238,
+                            "end": 242,
+                            "name": "meta"
+                          }
+                        },
+                        "property": {
+                          "type": "Identifier",
+                          "start": 243,
+                          "end": 246,
+                          "name": "url"
+                        },
+                        "computed": false,
+                        "optional": false
+                      }
+                    ],
+                    "optional": false
+                  }
+                ],
+                "optional": false
+              },
+              {
+                "type": "Literal",
+                "start": 250,
+                "end": 267,
+                "value": "__DATA_IMPORT__",
+                "raw": "\"__DATA_IMPORT__\""
+              }
+            ],
+            "optional": false
+          }
+        }
+      ],
+      "kind": "const"
+    },
+    {
+      "type": "ExpressionStatement",
+      "start": 270,
+      "end": 405,
+      "expression": {
+        "type": "CallExpression",
+        "start": 270,
+        "end": 404,
+        "callee": {
+          "type": "MemberExpression",
+          "start": 270,
+          "end": 280,
+          "object": {
+            "type": "Identifier",
+            "start": 270,
+            "end": 276,
+            "name": "routes"
+          },
+          "property": {
+            "type": "Identifier",
+            "start": 277,
+            "end": 280,
+            "name": "get"
+          },
+          "computed": false,
+          "optional": false
+        },
+        "arguments": [
+          {
+            "type": "Literal",
+            "start": 281,
+            "end": 297,
+            "value": "__ROUTE_PATH__",
+            "raw": "\"__ROUTE_PATH__\""
+          },
+          {
+            "type": "ArrowFunctionExpression",
+            "start": 299,
+            "end": 403,
+            "id": null,
+            "expression": false,
+            "generator": false,
+            "async": true,
+            "params": [
+              {
+                "type": "Identifier",
+                "start": 306,
+                "end": 307,
+                "name": "c"
+              }
+            ],
+            "body": {
+              "type": "BlockStatement",
+              "start": 312,
+              "end": 403,
+              "body": [
+                {
+                  "type": "VariableDeclaration",
+                  "start": 318,
+                  "end": 376,
+                  "declarations": [
+                    {
+                      "type": "VariableDeclarator",
+                      "start": 324,
+                      "end": 375,
+                      "id": {
+                        "type": "Identifier",
+                        "start": 324,
+                        "end": 328,
+                        "name": "data"
+                      },
+                      "init": {
+                        "type": "CallExpression",
+                        "start": 331,
+                        "end": 375,
+                        "callee": {
+                          "type": "MemberExpression",
+                          "start": 331,
+                          "end": 341,
+                          "object": {
+                            "type": "Identifier",
+                            "start": 331,
+                            "end": 335,
+                            "name": "JSON"
+                          },
+                          "property": {
+                            "type": "Identifier",
+                            "start": 336,
+                            "end": 341,
+                            "name": "parse"
+                          },
+                          "computed": false,
+                          "optional": false
+                        },
+                        "arguments": [
+                          {
+                            "type": "AwaitExpression",
+                            "start": 342,
+                            "end": 374,
+                            "argument": {
+                              "type": "CallExpression",
+                              "start": 348,
+                              "end": 374,
+                              "callee": {
+                                "type": "Identifier",
+                                "start": 348,
+                                "end": 356,
+                                "name": "readFile"
+                              },
+                              "arguments": [
+                                {
+                                  "type": "Identifier",
+                                  "start": 357,
+                                  "end": 365,
+                                  "name": "dataPath"
+                                },
+                                {
+                                  "type": "Literal",
+                                  "start": 367,
+                                  "end": 373,
+                                  "value": "utf8",
+                                  "raw": "\"utf8\""
+                                }
+                              ],
+                              "optional": false
+                            }
+                          }
+                        ],
+                        "optional": false
+                      }
+                    }
+                  ],
+                  "kind": "const"
+                },
+                {
+                  "type": "ReturnStatement",
+                  "start": 381,
+                  "end": 401,
+                  "argument": {
+                    "type": "CallExpression",
+                    "start": 388,
+                    "end": 400,
+                    "callee": {
+                      "type": "MemberExpression",
+                      "start": 388,
+                      "end": 394,
+                      "object": {
+                        "type": "Identifier",
+                        "start": 388,
+                        "end": 389,
+                        "name": "c"
+                      },
+                      "property": {
+                        "type": "Identifier",
+                        "start": 390,
+                        "end": 394,
+                        "name": "json"
+                      },
+                      "computed": false,
+                      "optional": false
+                    },
+                    "arguments": [
+                      {
+                        "type": "Identifier",
+                        "start": 395,
+                        "end": 399,
+                        "name": "data"
+                      }
+                    ],
+                    "optional": false
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "optional": false
+      }
+    },
+    {
+      "type": "ExportDefaultDeclaration",
+      "start": 407,
+      "end": 429,
+      "declaration": {
+        "type": "Identifier",
+        "start": 422,
+        "end": 428,
+        "name": "routes"
+      }
+    }
+  ],
+  "sourceType": "module"
+}

@@ -1,3 +1,4 @@
+import path from "node:path";
 import firstFolders from "./firstFolders/index.js";
 import routeFile from "./routeFile.js";
 

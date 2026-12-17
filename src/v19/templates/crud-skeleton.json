@@ -1,0 +1,82 @@
+{
+  "type": "Program",
+  "start": 0,
+  "end": 79,
+  "body": [
+    {
+      "type": "ImportDeclaration",
+      "start": 0,
+      "end": 28,
+      "specifiers": [
+        {
+          "type": "ImportSpecifier",
+          "start": 9,
+          "end": 13,
+          "imported": {
+            "type": "Identifier",
+            "start": 9,
+            "end": 13,
+            "name": "Hono"
+          },
+          "local": {
+            "type": "Identifier",
+            "start": 9,
+            "end": 13,
+            "name": "Hono"
+          }
+        }
+      ],
+      "source": {
+        "type": "Literal",
+        "start": 21,
+        "end": 27,
+        "value": "hono",
+        "raw": "\"hono\""
+      },
+      "attributes": []
+    },
+    {
+      "type": "VariableDeclaration",
+      "start": 29,
+      "end": 55,
+      "declarations": [
+        {
+          "type": "VariableDeclarator",
+          "start": 35,
+          "end": 54,
+          "id": {
+            "type": "Identifier",
+            "start": 35,
+            "end": 41,
+            "name": "routes"
+          },
+          "init": {
+            "type": "NewExpression",
+            "start": 44,
+            "end": 54,
+            "callee": {
+              "type": "Identifier",
+              "start": 48,
+              "end": 52,
+              "name": "Hono"
+            },
+            "arguments": []
+          }
+        }
+      ],
+      "kind": "const"
+    },
+    {
+      "type": "ExportDefaultDeclaration",
+      "start": 56,
+      "end": 78,
+      "declaration": {
+        "type": "Identifier",
+        "start": 71,
+        "end": 77,
+        "name": "routes"
+      }
+    }
+  ],
+  "sourceType": "module"
+}

@@ -19,7 +19,7 @@ function startFunc({ outputRoot, inputRoot, api }) {
         };
     };
 
-    visit(api?.routes, [api?.root]);
+    visit(api?.routes, [api?.root].filter(Boolean));
 
     return { generated, outputRoot };
 };
