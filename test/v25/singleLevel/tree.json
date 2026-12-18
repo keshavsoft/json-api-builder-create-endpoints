@@ -1,5 +1,14 @@
 {
-  "receipts": {
-    "end-points.js": "endPointsJson"
+  "api": {
+    "routes.js": "routesJson",
+    "receipts": {
+      "routes.js": "routesJson",
+      "create": {
+        "end-points.js": "endPointsJson"
+      },
+      "showAll": {
+        "end-points.js": "endPointsJson"
+      }
+    }
   }
 }

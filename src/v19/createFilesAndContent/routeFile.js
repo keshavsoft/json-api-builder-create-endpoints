@@ -69,6 +69,24 @@ function buildRoutesAst({ endpoints, endpointDir, dataFileTarget }) {
     const exportIdx = ast.body.findIndex(n => n.type === "ExportDefaultDeclaration");
     ast.body.splice(exportIdx >= 0 ? exportIdx : ast.body.length, 0, ...mounts);
 
+    if (exportIdx >= 0) {
+        ast.body[exportIdx + mounts.length].declaration = {
+            type: "FunctionDeclaration",
+            id: { type: "Identifier", name: "endPoints" },
+            params: [],
+            body: {
+                type: "BlockStatement",
+                body: [{
+                    type: "ReturnStatement",
+                    argument: { type: "Identifier", name: "routes" },
+                }],
+            },
+            generator: false,
+            async: false,
+            expression: false,
+        };
+    }
+
     return ast;
 }
 

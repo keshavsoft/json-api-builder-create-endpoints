@@ -1,0 +1,32 @@
+{
+  "root": "api",
+  "port": 3000,
+  "routes": {
+    "receipts": {
+      "create": {
+        "resource": "clinics",
+        "idField": "id",
+        "endpoints": [
+          {
+            "method": "POST",
+            "path": "/",
+            "operation": "create"
+          }
+        ],
+        "dataFile": "data/clinics.json"
+      },
+      "showAll": {
+        "resource": "clinics",
+        "idField": "id",
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/",
+            "operation": "list"
+          }
+        ],
+        "dataFile": "data/clinics.json"
+      }
+    }
+  }
+}
