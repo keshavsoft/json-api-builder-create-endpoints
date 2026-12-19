@@ -1,0 +1,11 @@
+{
+  "api": {
+    "routes.js": "routesJson",
+    "masters": {
+      "routes.js": "routesJson",
+      "ledgers": {
+        "end-points.js": "endPointsJson"
+      }
+    }
+  }
+}

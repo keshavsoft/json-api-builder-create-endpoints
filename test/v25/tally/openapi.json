@@ -1,0 +1,20 @@
+{
+  "root": "api",
+  "port": 3000,
+  "routes": {
+    "masters": {
+      "ledgers": {
+        "resource": "clinics",
+        "idField": "id",
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/",
+            "operation": "list"
+          }
+        ],
+        "dataFile": "data/clinics.json"
+      }
+    }
+  }
+}
